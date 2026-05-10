@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Arrays Assignment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .question-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .question-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+        }
+
+        .question-number {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 50%;
+            margin-right: 12px;
+            font-weight: bold;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .output-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        button:hover {
+            background: #764ba2;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .color-preview {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+
+        .color-box {
+            padding: 10px 15px;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        table th,
+        table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        table th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .qualification-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .qualification-item {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .alert {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            color: #004085;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        input[type="number"] {
+            width: 100px;
+        }
+
+        .reset-button {
+            background: #6c757d;
+        }
+
+        .reset-button:hover {
+            background: #5a6268;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            input[type="text"],
+            input[type="number"] {
+                min-width: 100%;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            table th,
+            table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> JavaScript Arrays Assignment</h1>
+        </header>
+
+        <!-- Q1 & Q2 -->
+        <div class="question-section">
+            <h2><span class="question-number">1</span> Empty Array - Literal Notation</h2>
+            <p>Declare an empty array using JS literal notation to store student names in future.</p>
+            <button onclick="showQ1()">Show Output</button>
+            <div class="output-box" id="q1-output"></div>
+        </div>
+
+        <div class="question-section">
+            <h2><span class="question-number">2</span> Empty Array - Object Notation</h2>
+            <p>Declare an empty array using JS object notation to store student names in future.</p>
+            <button onclick="showQ2()">Show Output</button>
+            <div class="output-box" id="q2-output"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-section">
+            <h2><span class="question-number">3</span> Strings Array</h2>
+            <p>Declare and initialize a strings array.</p>
+            <button onclick="showQ3()">Show Output</button>
+            <div class="output-box" id="q3-output"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-section">
+            <h2><span class="question-number">4</span> Numbers Array</h2>
+            <p>Declare and initialize a numbers array.</p>
+            <button onclick="showQ4()">Show Output</button>
+            <div class="output-box" id="q4-output"></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-section">
+            <h2><span class="question-number">5</span> Boolean Array</h2>
+            <p>Declare and initialize a boolean array.</p>
+            <button onclick="showQ5()">Show Output</button>
+            <div class="output-box" id="q5-output"></div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-section">
+            <h2><span class="question-number">6</span> Mixed Array</h2>
+            <p>Declare and initialize a mixed array.</p>
+            <button onclick="showQ6()">Show Output</button>
+            <div class="output-box" id="q6-output"></div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-section">
+            <h2><span class="question-number">7</span> Education Qualifications in Pakistan</h2>
+            <p>Store available education qualifications in Pakistan and display them.</p>
+            <button onclick="showQ7()">Show Output</button>
+            <div id="q7-output"></div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question-section">
+            <h2><span class="question-number">8</span> Student Scores & Percentages</h2>
+            <p>Store 3 student names and their scores. Display scores & percentages.</p>
+            <button onclick="showQ8()">Show Output</button>
+            <div id="q8-output"></div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question-section">
+            <h2><span class="question-number">9</span> Color Array Operations</h2>
+            <p>Interactive color array manipulation with user operations.</p>
+            
+            <div class="alert">
+                <strong>Initial Colors:</strong>
+                <div class="color-preview" id="initial-colors"></div>
+            </div>
+
+            <div class="button-group">
+                <button onclick="Q9_addBeginning()">📍 Add Color at Beginning</button>
+                <button onclick="Q9_addEnd()">📍 Add Color at End</button>
+                <button onclick="Q9_addTwoBeginning()">📍 Add Two Colors at Beginning</button>
+            </div>
+
+            <div class="button-group">
+                <button onclick="Q9_deleteFirst()">🗑️ Delete First Color</button>
+                <button onclick="Q9_deleteLast()">🗑️ Delete Last Color</button>
+            </div>
+
+            <div class="controls">
+                <input type="number" id="q9-index" min="0" placeholder="Index">
+                <input type="text" id="q9-color-name" placeholder="Color Name">
+                <button onclick="Q9_addAtIndex()">Add at Index</button>
+            </div>
+
+            <div class="controls">
+                <input type="number" id="q9-delete-index" min="0" placeholder="Delete from Index">
+                <input type="number" id="q9-delete-count" min="1" placeholder="Number to Delete">
+                <button onclick="Q9_deleteAtIndex()">Delete from Index</button>
+            </div>
+
+            <button onclick="Q9_resetColors()" class="reset-button">🔄 Reset Colors</button>
+
+            <div class="alert success" id="q9-output"></div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question-section">
+            <h2><span class="question-number">10</span> Sort Scores in Ascending Order</h2>
+            <p>Store student scores in an array and sort in ascending order.</p>
+            <button onclick="showQ10()">Show Output</button>
+            <div id="q10-output"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
